@@ -12,7 +12,7 @@ const pic = (n, sizes, alt = '', eager) => `<img src="img/${n}-m.webp" srcset="i
 const WIDE = Object.fromEntries('view cullinan flowers pyramid row vault villa plane giza terrace gem gemx nile nilep old'.split(' ').map(n => [n, { view: 1440, villa: 1440, nilep: 1600 }[n] || 2200]));
 const SHOT = { air: 'bags', jet: 'plane', hour: 'view', city: 'cullinan', event: 'flowers', tour: 'pyramid', group: 'row', guard: 'vault', rent: 'villa' }, serv = () => DB.SERV.filter(s => DB.s.serv[s]), cars = () => DB.CARS.filter(c => DB.set(c.id).on);
 
-/* ---------- a film the scroll plays: still frames on a canvas ---------- */
+/* ---------- the 3D badge: still frames on a canvas, turned by scrolling ---------- */
 class Film {
   constructor(c, path, n, fy) { this.c = c; this.x = c.getContext('2d'); this.path = path; this.n = n; this.fy = fy; this.im = []; this.f = -1; this.want = 0; }
   one(i) { return new Promise(r => { const m = new Image(); m.decoding = 'async'; m.onload = () => { this.im[i] = m; if (Math.abs(this.want - i) < 9) this.f = -1; this.draw(this.want); r(); }; m.onerror = r; m.src = this.path + i + '.webp'; }); }
@@ -21,11 +21,11 @@ class Film {
   near(i) { for (let d = 0; d < this.n; d++) { if (this.im[i - d]) return this.im[i - d]; if (this.im[i + d]) return this.im[i + d]; } }
   draw(f, z = this.z || 1) {
     this.want = f; if (Math.round(f) === Math.round(this.f) && Math.abs(z - this.z) < .0004 && this.f >= 0) return; const a = Math.round(f), A = this.near(a); if (!A) return; this.f = f; this.z = z;
-    const { x, c } = this, put = (m, o) => { const k = Math.max(c.width / m.naturalWidth, c.height / m.naturalHeight) * z, w = m.naturalWidth * k, h = m.naturalHeight * k, fy = typeof this.fy === 'function' ? this.fy(f / (this.n - 1)) : .5; x.globalAlpha = o; x.drawImage(m, (c.width - w) * .5, (c.height - h) * fy, w, h); };
+    const { x, c } = this, put = (m, o) => { const k = Math.max(c.width / m.naturalWidth, c.height / m.naturalHeight) * z, w = m.naturalWidth * k, h = m.naturalHeight * k, fy = .5; x.globalAlpha = o; x.drawImage(m, (c.width - w) * .5, (c.height - h) * fy, w, h); };
     x.imageSmoothingQuality = 'high'; put(A, 1); x.globalAlpha = 1;
   }
 }
-let film, emb, intro = 0;
+let emb;
 
 /* ---------- movement ---------- */
 let lenis = null, ctx = null;
@@ -46,9 +46,9 @@ const show = (e, o, y = 0) => { e.style.opacity = o; e.style.visibility = o < .0
 function tick() {
   const H = $('#hero').getBoundingClientRect();
   if (H.bottom > -50 && !still) {
-    const p = prog($('#hero')); sm += (p - sm) * (lenis ? 1 : .22); if (Math.abs(p - sm) < .0005) sm = p; const N = film.n - 1, base = 9 * intro;
-    film.draw(clamp(base + (N - base) * clamp(sm / .64), 0, N), 1 + .16 * part(sm, .46, .78));
-    const a = 1 - part(sm, .05, .2); show($('.ha'), a, -40 * (1 - a)); show($('#bar'), 1 - part(sm, .03, .13)); const g = 1 - part(sm, .5, .58); $$('#hm span').forEach((e, i) => { const o = part(sm, .19 + i * .08, .26 + i * .08); e.style.opacity = o * g; e.style.translate = `0 ${24 * (1 - o) - 30 * (1 - g)}px`; }); const c = part(sm, .66, .76); show($('#cab'), c); $('#cab img').style.transform = `scale(${1.2 - .2 * part(sm, .62, 1)})`; const h = part(sm, .74, .85); show($('.hb'), h, 40 * (1 - h));
+    const p = prog($('#hero')); sm += (p - sm) * (lenis ? 1 : .22); if (Math.abs(p - sm) < .0005) sm = p;
+    $('#door img').style.transform = `scale(${1 + .3 * part(sm, 0, .62)})`; const a = 1 - part(sm, .08, .3); show($('.ha'), a, -40 * (1 - a)); show($('#bar'), 1 - part(sm, .05, .2));
+    $('#door').style.opacity = 1 - part(sm, .3, .45); const c = part(sm, .41, .56); show($('#cab'), c); $('#cab img').style.transform = `scale(${1.16 - .16 * part(sm, .32, 1)})`; const h = part(sm, .52, .7); show($('.hb'), h, 40 * (1 - h));
   }
   const E = $('#emb').getBoundingClientRect(); if (E.top < innerHeight + 200 && E.bottom > -200) { emb.load(15); const q = still ? .5 : clamp((innerHeight - E.top) / (innerHeight + E.height)); em += (q - em) * .14; emb.draw(em * (emb.n - 1)); }
   const D = $('#day').getBoundingClientRect(); if (D.top < innerHeight && D.bottom > 0 && !still) { const p = prog($('#day')), n = 5, k = clamp(Math.floor(p * n * .999), 0, n - 1); $$('#dayl li').forEach((e, i) => e.style.setProperty('--k', clamp(p * n - i))); if (k !== di) dayTo(k); }
@@ -155,16 +155,16 @@ const BK = (() => {
 /* ---------- start ---------- */
 function draw() { text(); services(); fleet(); days(); revs(); $$('video[data-src]').forEach(v => vis.observe(v)); requestAnimationFrame(() => { reveals(); ScrollTrigger.refresh(); }); head(); }
 $('#bar').addEventListener('submit', e => { e.preventDefault(); const v = $('#q-f').value.trim(), s = $('#q-s').value, k = Object.keys(PLACES).find(x => PLACES[x].includes(v)); BK.start({ svc: s, date: $('#q-d').value, ...(s === 'air' ? (k === 'spx' || k === 'cai' || !v ? { air: k || 'cai' } : { dir: 'out', from: v }) : { from: v }) }); });
-let rw = innerWidth, rt; addEventListener('resize', () => { film.size(); if (innerWidth !== rw) { rw = innerWidth; clearTimeout(rt); rt = setTimeout(draw, 250); } });
+let rw = innerWidth, rt; addEventListener('resize', () => { if (innerWidth !== rw) { rw = innerWidth; clearTimeout(rt); rt = setTimeout(draw, 250); } });
 DB.on(() => { mine(); services(); fleet(); if (BK.open && BK.s === 9) BK.pass(); });
 /* once the page is open, fetch the next pictures quietly so scrolling never meets an empty frame */
 addEventListener('load', () => setTimeout(() => { $$('#rail img').slice(0, phone.matches ? 3 : 6).concat($$('#cab img'), $$('#svi img')).forEach(i => { i.fetchPriority = 'low'; i.loading = 'eager'; }); setTimeout(() => $$('#dayi img').forEach(i => { i.fetchPriority = 'low'; i.loading = 'eager'; }), 2500); }, 1500));
 (function () {
   motion(); $('#menu').inert = true; const d = $('#q-d'); d.min = DB.day(0); d.value = DB.day(1);
-  film = new Film($('#film'), phone.matches ? 'f/m/' : 'f/d/', 57, p => phone.matches ? .5 : .34 + .3 * p); emb = new Film($('#emb'), 'f/e/', 31, .5); emb.want = 0; film.size(); if (still) { film.want = 9; }
-  const first = film.load(still ? 9 : 0); Promise.race([Promise.all([document.fonts.ready, new Promise(r => { const k = () => film.im[0] ? r() : setTimeout(k, 30); k(); })]), new Promise(r => setTimeout(r, 1800))]).then(() => {
-    draw(); film.size(); document.documentElement.classList.add('ready'); requestAnimationFrame(tick);
-    if (!still) { gsap.from('.ha h1,.ha p', { y: 46, autoAlpha: 0, duration: 1.4, ease: 'expo.out', stagger: .12, delay: .35 }); gsap.from('#bar', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', delay: .7, clearProps: 'all' }); const o = { v: 0 }; first.then?.(() => { }); setTimeout(() => gsap.to(o, { v: 1, duration: 2.4, ease: 'power1.inOut', onUpdate: () => intro = o.v }), 700); }
+  emb = new Film($('#emb'), 'f/e/', 31, .5); emb.want = 0; const m = $('#door img');
+  Promise.race([Promise.all([document.fonts.ready, m.complete ? 0 : new Promise(r => { m.onload = m.onerror = r; })]), new Promise(r => setTimeout(r, 1800))]).then(() => {
+    draw(); document.documentElement.classList.add('ready'); requestAnimationFrame(tick);
+    if (!still) { gsap.from('.ha h1,.ha p', { y: 46, autoAlpha: 0, duration: 1.4, ease: 'expo.out', stagger: .12, delay: .35 }); gsap.from('#bar', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', delay: .7, clearProps: 'all' }); }
     rail('#rail', '#cp', '#cn'); rail('#revs', '#rp', '#rn');
   });
 })();

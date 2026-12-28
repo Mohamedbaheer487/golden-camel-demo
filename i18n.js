@@ -7,7 +7,6 @@ const TX = {
   'h1': ['Cairo, with the door held open.', 'القاهرة، والباب مفتوح لك.', 'Kairo, und die Tür steht schon offen.', 'Le Caire, portière ouverte.'],
   'sub': ['Luxury cars with a chauffeur, across Egypt.', 'سيارات فاخرة مع سائق خاص، في كل أنحاء مصر.', 'Luxusautos mit Chauffeur, in ganz Ägypten.', 'Voitures de luxe avec chauffeur, partout en Égypte.'],
   'sit': ['Please, have a seat.', 'تفضّل.', 'Bitte, nehmen Sie Platz.', 'Je vous en prie, installez-vous.'],
-  'm1': ['On time.', 'في الموعد.', 'Pünktlich.', 'À l’heure.'], 'm2': ['In a suit.', 'ببدلة أنيقة.', 'Im Anzug.', 'En costume.'], 'm3': ['In white gloves.', 'وبقفازات بيضاء.', 'Mit weißen Handschuhen.', 'En gants blancs.'],
   'bar.what': ['What for?', 'ما المناسبة؟', 'Wofür?', 'Pour quoi ?'], 'bar.from': ['Pick up', 'من أين؟', 'Abholung', 'Départ'], 'bar.day': ['Day', 'اليوم', 'Tag', 'Jour'], 'bar.go': ['Choose a car', 'اختر سيارتك', 'Auto wählen', 'Choisir la voiture'], 'bar.ph': ['Hotel, airport or address', 'فندق أو مطار أو عنوان', 'Hotel, Flughafen, Adresse', 'Hôtel, aéroport, adresse'],
 
   'serv.h': ['Where can we take you?', 'إلى أين نأخذك؟', 'Wohin dürfen wir Sie fahren?', 'Où pouvons-nous vous emmener ?'],
