@@ -8,7 +8,7 @@ const li = () => LANGS.findIndex(l => l[0] === lang), rtl = () => lang === 'ar',
 const t = (k, v) => { let s = (TX[k] || [k])[li()] ?? TX[k]?.[0] ?? k; if (v) for (const x in v) s = s.replace('{' + x + '}', v[x]); return s; };
 const place = v => PLACES[v] ? PLACES[v][li()] : v || '', wa = m => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 const fmt = (d, o = { weekday: 'long', day: 'numeric', month: 'long' }) => new Intl.DateTimeFormat(LC[lang], o).format(new Date(d + 'T12:00'));
-const pic = (n, sizes, alt = '', eager) => `<img src="img/${n}-m.webp" srcset="img/${n}-s.webp 640w, img/${n}-m.webp 1200w${WIDE[n] ? `, img/${n}.webp ${WIDE[n]}w` : ''}" sizes="${sizes}" alt="${esc(alt)}" ${eager ? '' : 'loading="lazy"'} decoding="async">`;
+const pic = (n, sizes, alt = '', eager) => `<img src="img/${n}-m.webp" srcset="img/${n}-s.webp 640w, img/${n}-m.webp 1200w${WIDE[n] ? `, img/${n}.webp ${WIDE[n]}w` : ''}" sizes="${sizes}" alt="${esc(alt)}" ${eager ? '' : 'loading="lazy"'} decoding="sync">`;
 const WIDE = Object.fromEntries('view cullinan flowers pyramid row vault villa plane giza terrace gem gemx nile nilep old'.split(' ').map(n => [n, { view: 1440, villa: 1440, nilep: 1600 }[n] || 2200]));
 const SHOT = { air: 'bags', jet: 'plane', hour: 'view', city: 'cullinan', event: 'flowers', tour: 'pyramid', group: 'row', guard: 'vault', rent: 'villa' }, serv = () => DB.SERV.filter(s => DB.s.serv[s]), cars = () => DB.CARS.filter(c => DB.set(c.id).on);
 
